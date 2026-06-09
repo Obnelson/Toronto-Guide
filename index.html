@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Toronto & GTA Visitor Guide — curated by Nelson, your local Uber driver. Best attractions, restaurants, nightlife and day trips.">
+<title>Toronto & GTA Visitor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #111111;
+    --ink:     #2C2C2C;
+    --mid:     #666666;
+    --muted:   #999999;
+    --rule:    #E4E4E4;
+    --bg:      #FAFAF8;
+    --white:   #FFFFFF;
+
+    --blue:    #185FA5;
+    --teal:    #0F6E56;
+    --purple:  #534AB7;
+    --rose:    #993556;
+    --amber:   #B05E0F;
+    --navy:    #1A5FA5;
+
+    --card-r:  12px;
+    --gap:     12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 48px 20px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, rgba(24,95,165,0.45) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 100%, rgba(83,74,183,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+  }
+  .hero-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--card-r);
+    padding: 16px 20px;
+    max-width: 360px;
+    margin: 0 auto;
+    position: relative;
+    text-align: left;
+    backdrop-filter: blur(6px);
+  }
+  .hero-card-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+  }
+  .hero-card-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .hero-card-phone {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 10px;
+  }
+  .hero-card-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 4px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 8px 12px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 6px 13px;
+    border-radius: 20px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* ── MAIN ── */
+  main { padding: 20px 16px 60px; max-width: 520px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sec-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--black);
+    line-height: 1;
+  }
+  .sec-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: #FFF5F8;
+    border-left: 3px solid var(--rose);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: #6B2040;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .callout-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 4px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--card-r);
+    border: 1px solid var(--rule);
+    margin-bottom: var(--gap);
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .card:active { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .card-accent {
+    height: 3px;
+    width: 100%;
+  }
+  .card-body { padding: 13px 14px 12px; }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .card-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--black);
+    line-height: 1.2;
+  }
+  .card-rating {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .card-addr {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+  }
+  .card-hours {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mid);
+  }
+  .card-best {
+    font-size: 10.5px;
+    color: var(--teal);
+    font-weight: 600;
+    text-align: right;
+    flex: 1;
+  }
+
+  /* ── ADULT NOTICE ── */
+  .adult-notice {
+    background: #FFF5F8;
+    border: 1px solid #F0C0CC;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    color: var(--rose);
+    margin-bottom: 14px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px 20px 40px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  /* ── COLOURS per section ── */
+  [data-color="blue"]   { --sec: var(--blue); }
+  [data-color="teal"]   { --sec: var(--teal); }
+  [data-color="purple"] { --sec: var(--purple); }
+  [data-color="rose"]   { --sec: var(--rose); }
+  [data-color="amber"]  { --sec: var(--amber); }
+  [data-color="navy"]   { --sec: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Toronto &amp; Greater Toronto Area</div>
+  <h1>Your local<br><em>visitor guide</em></h1>
+  <div class="hero-sub">Attractions · Restaurants · Nightlife · Day Trips</div>
+  <div class="hero-card">
+    <div class="hero-card-label">Curated by your driver</div>
+    <div class="hero-card-name">Nelson Owusu Boadi</div>
+    <div class="hero-card-phone">📞 437-265-5652</div>
+    <div class="hero-card-note">Hi! I'm your Uber driver. This guide covers the best spots across Toronto and the GTA — feel free to ask me anything or book a ride to any destination. Enjoy your time in Toronto!</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="show('attractions')">🏛 Attractions</button>
+    <button class="tab-btn" onclick="show('restaurants')">🍽 Restaurants</button>
+    <button class="tab-btn" onclick="show('nightlife')">🎶 Nightlife</button>
+    <button class="tab-btn" onclick="show('adult')">🔒 Adult</button>
+    <button class="tab-btn" onclick="show('vaughan')">📍 Vaughan</button>
+    <button class="tab-btn" onclick="show('mississauga')">📍 Mississauga</button>
+    <button class="tab-btn" onclick="show('brampton')">📍 Brampton</button>
+    <button class="tab-btn" onclick="show('niagara')">💧 Niagara</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ATTRACTIONS -->
+<div id="attractions" class="section active" data-color="blue">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--blue)"></div>
+    <div class="sec-title">Toronto Attractions</div>
+    <div class="sec-count">12 spots</div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">CN Tower</div><div class="card-rating">⭐ 4.6</div></div>
+      <div class="card-addr">290 Bremner Blvd</div>
+      <div class="card-desc">Toronto's iconic 553m landmark. Glass floor, EdgeWalk, 360 Restaurant. Buy tickets online — lines get long.</div>
+      <div class="card-footer"><div class="card-hours">Daily 10am–9pm · ~$47–50</div><div class="card-best">Families · First-timers · Views</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Royal Ontario Museum</div><div class="card-rating">⭐ 4.7</div></div>
+      <div class="card-addr">100 Queens Park</div>
+      <div class="card-desc">Canada's largest museum. Natural history, dinosaurs, world cultures, ancient Egypt. Allow 3–4 hours.</div>
+      <div class="card-footer"><div class="card-hours">Tue–Sun 10am–5:30pm</div><div class="card-best">Families · Culture · Rainy days</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Art Gallery of Ontario</div><div class="card-rating">⭐ 4.7</div></div>
+      <div class="card-addr">317 Dundas St W</div>
+      <div class="card-desc">Frank Gehry-designed gallery. Group of Seven paintings, rotating world-class exhibits. Free Wed evenings for youth.</div>
+      <div class="card-footer"><div class="card-hours">Tue–Sun from 10:30am</div><div class="card-best">Art lovers · Couples</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Casa Loma</div><div class="card-rating">⭐ 4.5</div></div>
+      <div class="card-addr">1 Austin Terrace</div>
+      <div class="card-desc">Gothic revival castle with secret passages, towers and 5-acre gardens. Unique piece of early 20th century luxury history.</div>
+      <div class="card-footer"><div class="card-hours">Daily 9:30am–5pm</div><div class="card-best">Families · History buffs · Photographers</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Little Canada</div><div class="card-rating">⭐ 4.9</div></div>
+      <div class="card-addr">10 Dundas St E</div>
+      <div class="card-desc">Stunning miniature exhibit of Canadian cities — moving trains, day/night lighting. Highest-rated attraction in Toronto.</div>
+      <div class="card-footer"><div class="card-hours">Daily 10am–6pm</div><div class="card-best">All ages · Unique experience</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Ripley's Aquarium</div><div class="card-rating">⭐ 4.6</div></div>
+      <div class="card-addr">288 Bremner Blvd</div>
+      <div class="card-desc">World-class aquarium next to the CN Tower. Moving walkway tunnel through shark tank. Often bundled with CN Tower tickets.</div>
+      <div class="card-footer"><div class="card-hours">Daily 9am–11pm</div><div class="card-best">Families · Kids · Night visits</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Toronto Islands</div><div class="card-rating">⭐ 4.8</div></div>
+      <div class="card-addr">Jack Layton Ferry Terminal</div>
+      <div class="card-desc">Best Toronto skyline views, especially at sunset. Beaches, bike rentals, picnic areas. Very popular in summer.</div>
+      <div class="card-footer"><div class="card-hours">Seasonal · ~$9 return</div><div class="card-best">Sunset · Picnics · Views</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Distillery District</div><div class="card-rating">⭐ 4.7</div></div>
+      <div class="card-addr">55 Mill St</div>
+      <div class="card-desc">Historic Victorian industrial complex turned arts village. Boutique shops, cafes, galleries. Very photogenic and free to walk.</div>
+      <div class="card-footer"><div class="card-hours">Open daily · Free</div><div class="card-best">Couples · Shopping · Instagram</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">The Rec Room</div><div class="card-rating">⭐ 4.4</div></div>
+      <div class="card-addr">255 Bremner Blvd (Roundhouse Park)</div>
+      <div class="card-desc">Canada's premier eats-and-entertainment complex. Arcade, bowling, axe throwing, VR, live shows and a full restaurant and bar. Great for groups.</div>
+      <div class="card-footer"><div class="card-hours">Mon–Thu 11:30am–12am · Fri–Sat 11am–2am · Sun 11am–11pm</div><div class="card-best">Groups · Families · Entertainment</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Toronto Railway Museum</div><div class="card-rating">⭐ 4.5</div></div>
+      <div class="card-addr">255 Bremner Blvd, Stall 17</div>
+      <div class="card-desc">Hidden gem inside the 1929 John Street Roundhouse. Restored steam locomotives, vintage cars, train simulator and a miniature train ride. Kids love it. Outdoor exhibits free.</div>
+      <div class="card-footer"><div class="card-hours">Year-round · Mini train seasonal · Free–small fee</div><div class="card-best">Families · Kids · History buffs</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Hockey Hall of Fame</div><div class="card-rating">⭐ 4.6</div></div>
+      <div class="card-addr">30 Yonge St, Brookfield Place (lower concourse)</div>
+      <div class="card-desc">65,000 sq ft shrine to hockey. See the actual Stanley Cup, NHL dressing room replica, shooting/goalie simulator. Accessible via the PATH from Union Station. Book online for 10% off the gift shop.</div>
+      <div class="card-footer"><div class="card-hours">Daily 10am–5pm · ~$25 adults</div><div class="card-best">Hockey fans · Families · Sports history</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Scotiabank Arena Tour</div><div class="card-rating">⭐ 4.7</div></div>
+      <div class="card-addr">40 Bay St — enter Gate 6</div>
+      <div class="card-desc">Behind-the-scenes tour of home of the Maple Leafs and Raptors. See locker rooms, Media Gondola, luxury suites and Raptors practice court. Classic (1hr), Premium (90min) and VIP (2hr) options. Book in advance.</div>
+      <div class="card-footer"><div class="card-hours">Multiple daily departures · Classic from ~$29</div><div class="card-best">Sports fans · Leafs/Raptors fans</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-body">
+      <div class="card-top"><div class="card-name">Toronto Helicopter Tour</div><div class="card-rating">⭐ 5.0</div></div>
+      <div class="card-addr">Billy Bishop Airport, 2 Eireann Quay</div>
+      <div class="card-desc">Soar over the CN Tower, Rogers Centre, Toronto Islands and Lake Ontario from 2,000 ft. Tours from 7 min to 30 min. Take the pedestrian tunnel or free ferry to Billy Bishop. Book in advance.</div>
+      <div class="card-footer"><div class="card-hours">Daily · Multiple departures · From ~$99/person</div><div class="card-best">Bucket list · Anniversaries · Wow factor</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESTAURANTS -->
+<div id="restaurants" class="section" data-color="teal">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--teal)"></div>
+    <div class="sec-title">Toronto Restaurants</div>
+    <div class="sec-count">6 spots</div>
+  </div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Black+Blue</div><div class="card-rating">⭐ 4.7 · $$$$</div></div>
+    <div class="card-addr">130 King St W</div>
+    <div class="card-desc">Premium steakhouse. Tableside salad prep, tomahawk steaks, excellent seafood. Business crowd and special occasions.</div>
+    <div class="card-footer"><div class="card-hours">Mon–Sun 11:30am–12am</div><div class="card-best">Steak · Business · Special occasions</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Miku Toronto</div><div class="card-rating">⭐ 4.5 · $$$$</div></div>
+    <div class="card-addr">10 Bay St #105</div>
+    <div class="card-desc">Upscale Japanese with signature aburi (flame-seared) sushi. Near Scotiabank Arena — great pre-concert dinner. Reserve ahead.</div>
+    <div class="card-footer"><div class="card-hours">Tue–Sun from 11:30am</div><div class="card-best">Sushi · Date night · Pre-concert</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Canoe Restaurant</div><div class="card-rating">⭐ 4.4 · $$$$</div></div>
+    <div class="card-addr">66 Wellington St W, 54th Floor</div>
+    <div class="card-desc">Iconic fine dining on the 54th floor of TD Tower. Stunning city views. Canadian cuisine. Weekdays only.</div>
+    <div class="card-footer"><div class="card-hours">Mon–Fri only</div><div class="card-best">Views · Fine dining · Business lunch</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Lucie</div><div class="card-rating">⭐ 4.8</div></div>
+    <div class="card-addr">100 Yonge St</div>
+    <div class="card-desc">Chef Arnaud Bloquel's 5-course tasting menu. Extraordinary plating. Best special occasion dinner in Toronto right now. Book weeks ahead.</div>
+    <div class="card-footer"><div class="card-hours">Tue–Sat evenings only</div><div class="card-best">Special occasions · Foodies · Date night</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">RASA</div><div class="card-rating">⭐ 4.7 · $$</div></div>
+    <div class="card-addr">196 Robert St</div>
+    <div class="card-desc">Creative tasting menu at $59 in Harbord Village. Exceptional value. Cozy, intimate setting. Accommodates dietary restrictions well.</div>
+    <div class="card-footer"><div class="card-hours">Daily from 5pm</div><div class="card-best">Value fine dining · Couples · Foodies</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">KOST</div><div class="card-rating">⭐ 4.4 · $$$</div></div>
+    <div class="card-addr">80 Blue Jays Way, 44th Floor (BISHA Hotel)</div>
+    <div class="card-desc">Near-360° city panorama. Great brunch or dinner with CN Tower and waterfront views. Good cocktail menu.</div>
+    <div class="card-footer"><div class="card-hours">Daily 7:30am–10/11pm</div><div class="card-best">Views · Brunch · Drinks</div></div>
+  </div></div>
+</div>
+
+<!-- NIGHTLIFE -->
+<div id="nightlife" class="section" data-color="purple">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--purple)"></div>
+    <div class="sec-title">Nightlife & Clubs</div>
+    <div class="sec-count">11 spots</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">🔥 Hotspot</div>
+    King St West is Toronto's #1 nightlife strip. Two key intersections: <strong>King St West &amp; Portland St</strong>, and <strong>King St West &amp; Adelaide St</strong>. Drop clients anywhere on this stretch and they're in the heart of the action.
+  </div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Toybox</div><div class="card-rating">⭐ 3.8</div></div>
+    <div class="card-addr">473 Adelaide St W (at King West)</div>
+    <div class="card-desc">14,000 sq ft over 2 floors. Massive dance floor, LED walls. Hip-hop, EDM and themed nights. Bottle service available.</div>
+    <div class="card-footer"><div class="card-hours">Fri–Sat · Check events</div><div class="card-best">Hip-hop · EDM · Big groups</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Rebel</div><div class="card-rating">⭐ 3.8</div></div>
+    <div class="card-addr">11 Polson St</div>
+    <div class="card-desc">Toronto's largest club — 45,000 sq ft, 65-ft stage. Hosts Drake, Cardi B, Steve Aoki and more. 4 rooms, multiple music styles.</div>
+    <div class="card-footer"><div class="card-hours">Event nights only · Check listings</div><div class="card-best">Concerts · Big nights out · EDM</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Lavelle</div><div class="card-rating">⭐ 3.7 · $$$</div></div>
+    <div class="card-addr">627 King St W (Rooftop)</div>
+    <div class="card-desc">Rooftop bar with stunning CN Tower views. Great for pre-club drinks. Upscale crowd, Japanese-inspired menu.</div>
+    <div class="card-footer"><div class="card-hours">Thu–Sun from 12pm</div><div class="card-best">Pre-drinks · Views · Couples</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Door Three</div><div class="card-rating">⭐ 3.2</div></div>
+    <div class="card-addr">667 King St W</div>
+    <div class="card-desc">Welcoming King West club. Hip-hop, Afrobeats, dancehall and Top 40. More affordable than nearby premium spots.</div>
+    <div class="card-footer"><div class="card-hours">Fri–Sat 10:30pm–2am</div><div class="card-best">Afrobeats · Hip-hop · Inclusive vibe</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Century</div><div class="card-rating">⭐ 3.2</div></div>
+    <div class="card-addr">580 King St W</div>
+    <div class="card-desc">King West venue playing throwback hip-hop, trap, Latin and Top 40. Open until 4am — great late-night option.</div>
+    <div class="card-footer"><div class="card-hours">Fri–Sat 11pm–4am</div><div class="card-best">Late night · Throwbacks · Latin</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Coda</div><div class="card-rating">⭐ 4.2</div></div>
+    <div class="card-addr">794 Bathurst St</div>
+    <div class="card-desc">Toronto's top techno and house venue. World-class DJs, excellent sound system. Check events calendar — not open every night.</div>
+    <div class="card-footer"><div class="card-hours">Event nights only</div><div class="card-best">Techno · House · Serious clubbers</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">VERTIGO Toronto</div><div class="card-rating">⭐ 4.2</div></div>
+    <div class="card-addr">66 Gerrard St E</div>
+    <div class="card-desc">Best after-hours in the city. Runs 1am–7am on weekends only. Underground house and tech-house. Known for attentive staff.</div>
+    <div class="card-footer"><div class="card-hours">Sat–Sun 1am–7am ONLY</div><div class="card-best">After-hours · Underground · House</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">El Convento Rico</div><div class="card-rating">⭐ 4.0</div></div>
+    <div class="card-addr">750 College St</div>
+    <div class="card-desc">Latin club with legendary drag show Saturday nights. LGBTQ+ friendly. Cheap drinks. Doesn't get going until 11:30pm.</div>
+    <div class="card-footer"><div class="card-hours">Fri–Sat 10pm–3:30am</div><div class="card-best">Latin · LGBTQ+ · Drag show</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">The Reservoir Lounge</div><div class="card-rating">⭐ 4.5</div></div>
+    <div class="card-addr">52 Wellington St E</div>
+    <div class="card-desc">Classic jazz bar with live bands nightly. $10–15 cover goes to the band. Downtown location. People actually dance.</div>
+    <div class="card-footer"><div class="card-hours">Tue–Sat 7:30pm–2am</div><div class="card-best">Jazz · Live music · Mature crowd</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--purple)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Bovine Sex Club</div><div class="card-rating">⭐ 4.5</div></div>
+    <div class="card-addr">542 Queen St W</div>
+    <div class="card-desc">Despite the name — legendary punk/rock bar on Queen West. Cheap drinks, live bands, wild scrap-metal decor. Toronto institution since the 1990s.</div>
+    <div class="card-footer"><div class="card-hours">Nightly 9pm–2am</div><div class="card-best">Rock · Punk · Cheap drinks</div></div>
+  </div></div>
+</div>
+
+<!-- ADULT -->
+<div id="adult" class="section" data-color="rose">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--rose)"></div>
+    <div class="sec-title">Adult Lifestyle</div>
+    <div class="sec-count">4 spots</div>
+  </div>
+  <div class="adult-notice">🔞 18+ ID required at all venues below</div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Oasis Aqualounge</div><div class="card-rating">⭐ 4.0</div></div>
+    <div class="card-addr">231 Mutual St, Toronto</div>
+    <div class="card-desc">Lifestyle club with indoor pool and hot tub. Multi-floor venue. Friday 'First Taste' nights good for newcomers. 18+ ID required.</div>
+    <div class="card-footer"><div class="card-hours">Daily 1pm–3am</div><div class="card-best">Couples · Singles · Newcomer-friendly</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Club M4</div><div class="card-rating">⭐ 4.2</div></div>
+    <div class="card-addr">1989A Dundas St E, Mississauga</div>
+    <div class="card-desc">Popular lifestyle club with dance floor and quieter 'Library' area. Themed nights. Note: in Mississauga, not downtown Toronto. 18+ ID required.</div>
+    <div class="card-footer"><div class="card-hours">Daily 3pm–2/3am</div><div class="card-best">Couples · Themed nights</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">The X Club / Mermaid Lounge</div><div class="card-rating">⭐ 4.2</div></div>
+    <div class="card-addr">1625 Sismet Rd, Mississauga</div>
+    <div class="card-desc">Upscale lifestyle club with summer outdoor pool. Very clean, professional and discreet. In Mississauga. 18+ ID required.</div>
+    <div class="card-footer"><div class="card-hours">Wed–Sun from 1pm</div><div class="card-best">Upscale · Discreet · Pool in summer</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Klub Kave</div><div class="card-rating">⭐ 4.7</div></div>
+    <div class="card-addr">2847 Lake Shore Blvd W, Etobicoke</div>
+    <div class="card-desc">Top-rated male strip club in the Toronto area. Talented performers, safe and respectful atmosphere. Popular for bachelorette parties.</div>
+    <div class="card-footer"><div class="card-hours">Fri–Sat 8:30pm–2am</div><div class="card-best">Bachelorette parties · Girls night</div></div>
+  </div></div>
+</div>
+
+<!-- VAUGHAN -->
+<div id="vaughan" class="section" data-color="amber">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--amber)"></div>
+    <div class="sec-title">Vaughan</div>
+    <div class="sec-count">4 spots</div>
+  </div>
+
+  <div class="card"><div class="card-accent" style="background:var(--amber)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Canada's Wonderland</div><div class="card-rating">⭐ 4.4</div></div>
+    <div class="card-addr">Vaughan, ON</div>
+    <div class="card-desc">Ontario's #1 amusement park. Roller coasters, Splash Works water park, Halloween Haunt and Winterfest. The region's biggest summer draw.</div>
+    <div class="card-footer"><div class="card-hours">Daily 10am–8/10pm · Seasonal</div><div class="card-best">Thrill seekers · Families · Summer</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--amber)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">LEGOLAND Discovery Centre</div><div class="card-rating">⭐ 4.0</div></div>
+    <div class="card-addr">1 Bass Pro Mills Dr, Vaughan Mills</div>
+    <div class="card-desc">Indoor LEGO play centre with 4D cinema, rides and build zones. Great for families with young kids.</div>
+    <div class="card-footer"><div class="card-hours">Daily 10am–5/6pm</div><div class="card-best">Young kids · Families · Rainy days</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--amber)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Boyd Conservation Park</div><div class="card-rating">⭐ 4.5</div></div>
+    <div class="card-addr">8739 Islington Ave</div>
+    <div class="card-desc">Hiking trails along the Humber River. Picnic areas, BBQ spots, forests and river views. Free and peaceful.</div>
+    <div class="card-footer"><div class="card-hours">Daily 9am–8pm · Free</div><div class="card-best">Hikers · Nature · Picnics</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--amber)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Vaughan Mills Mall</div><div class="card-rating">⭐ 4.3</div></div>
+    <div class="card-addr">1 Bass Pro Mills Dr</div>
+    <div class="card-desc">One of Ontario's largest outlet malls. 200+ stores including Bass Pro, Tommy Hilfiger outlet and large food court.</div>
+    <div class="card-footer"><div class="card-hours">Mon–Sat 10am–9pm · Sun 11am–7pm</div><div class="card-best">Shopping · Outlet deals · Families</div></div>
+  </div></div>
+</div>
+
+<!-- MISSISSAUGA -->
+<div id="mississauga" class="section" data-color="teal">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--teal)"></div>
+    <div class="sec-title">Mississauga</div>
+    <div class="sec-count">5 spots</div>
+  </div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Port Credit Lighthouse</div><div class="card-rating">⭐ 4.6</div></div>
+    <div class="card-addr">105 Lakeshore Rd W</div>
+    <div class="card-desc">Lakeside village with marina, lighthouse, waterfront trail and great restaurants. Beautiful at sunset. Lively on summer weekends.</div>
+    <div class="card-footer"><div class="card-hours">Open 24hrs · Free</div><div class="card-best">Sunset · Walking · Waterfront dining</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Jack Darling Memorial Park</div><div class="card-rating">⭐ 4.7</div></div>
+    <div class="card-addr">1180 Lakeshore Rd W</div>
+    <div class="card-desc">Lake Ontario park with beaches, splash pad, BBQ pits and stunning Toronto skyline views. Free parking.</div>
+    <div class="card-footer"><div class="card-hours">Open daily · Free</div><div class="card-best">Families · Beach · Skyline views</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Kariya Park</div><div class="card-rating">⭐ 4.5</div></div>
+    <div class="card-addr">3620 Kariya Dr</div>
+    <div class="card-desc">Japanese garden oasis near Square One. Koi ponds, cherry blossoms, zen paths. Hidden gem in the middle of the city.</div>
+    <div class="card-footer"><div class="card-hours">Daily 9am–11pm · Free</div><div class="card-best">Couples · Nature · Cherry blossoms</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Square One Shopping Centre</div><div class="card-rating">⭐ 4.3</div></div>
+    <div class="card-addr">100 City Centre Dr</div>
+    <div class="card-desc">One of Canada's largest malls — 360+ stores. Attached Celebration Square hosts free outdoor events and concerts.</div>
+    <div class="card-footer"><div class="card-hours">Mon–Sat 10am–9pm · Sun 11am–7pm</div><div class="card-best">Shopping · Events · Families</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--teal)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Taps Public House</div><div class="card-rating">⭐ 4.8 · $$</div></div>
+    <div class="card-addr">6570 Meadowvale Town Centre Cir</div>
+    <div class="card-desc">Best casual restaurant in Mississauga. Wood-fired pizzas, fresh pastas and great burgers. Massive beer selection and lively atmosphere.</div>
+    <div class="card-footer"><div class="card-hours">Daily 11:30am–midnight/2am</div><div class="card-best">Casual dining · Pizza · Beer lovers</div></div>
+  </div></div>
+</div>
+
+<!-- BRAMPTON -->
+<div id="brampton" class="section" data-color="navy">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--navy)"></div>
+    <div class="sec-title">Brampton</div>
+    <div class="sec-count">3 spots</div>
+  </div>
+
+  <div class="card"><div class="card-accent" style="background:var(--navy)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Chinguacousy Park</div><div class="card-rating">⭐ 4.6</div></div>
+    <div class="card-addr">9050 Bramalea Rd</div>
+    <div class="card-desc">Brampton's top park — splash pad, kids zoo, petting area, skateboarding, boat rides and trails. Free parking. Beloved by families.</div>
+    <div class="card-footer"><div class="card-hours">Daily 9am–11pm · Free</div><div class="card-best">Families · Kids · Outdoors</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--navy)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Gage Park</div><div class="card-rating">⭐ 4.6</div></div>
+    <div class="card-addr">45 Main St S</div>
+    <div class="card-desc">Downtown Brampton park with fountain, gardens and outdoor skating rink in winter. Hosts festivals and cultural events year-round.</div>
+    <div class="card-footer"><div class="card-hours">Open 24hrs · Free</div><div class="card-best">Skating · Festivals · Strolls</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--navy)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Garden Square</div><div class="card-rating">⭐ 4.3</div></div>
+    <div class="card-addr">Main & Queen St, Downtown Brampton</div>
+    <div class="card-desc">Outdoor stage and screen for free movies, concerts and community events. Heart of downtown Brampton.</div>
+    <div class="card-footer"><div class="card-hours">Seasonal events · Free</div><div class="card-best">Events · Concerts · Free nights out</div></div>
+  </div></div>
+</div>
+
+<!-- NIAGARA -->
+<div id="niagara" class="section" data-color="rose">
+  <div class="sec-head">
+    <div class="sec-dot" style="background:var(--rose)"></div>
+    <div class="sec-title">Niagara Falls</div>
+    <div class="sec-count">4 spots · ~1.5 hr drive</div>
+  </div>
+
+  <div class="callout" style="border-color:var(--rose);color:#5A1A30;background:#FFF5F8">
+    <div class="callout-label" style="color:var(--rose)">🚗 Day trip tip</div>
+    About 1.5 hours from downtown Toronto via the QEW. Best done on a weekday to avoid crowds. The Canadian side has the best views — always recommend staying on this side.
+  </div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Niagara Falls — Table Rock</div><div class="card-rating">⭐ 4.8</div></div>
+    <div class="card-addr">6650 Niagara Pkwy</div>
+    <div class="card-desc">The iconic falls, best viewed from the Canadian side. Table Rock centre sits at the brink. Journey Behind the Falls tunnel is a must-do experience.</div>
+    <div class="card-footer"><div class="card-hours">Open year-round</div><div class="card-best">Bucket list · Photographers · Everyone</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Clifton Hill</div><div class="card-rating">⭐ 4.1</div></div>
+    <div class="card-addr">Clifton Hill, Niagara Falls</div>
+    <div class="card-desc">Main tourist strip — wax museums, mini golf, haunted houses, Ripley's Believe It or Not and zip lines. Great for groups and families.</div>
+    <div class="card-footer"><div class="card-hours">Daily · Hours vary</div><div class="card-best">Families · Groups · Fun</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Niagara-on-the-Lake</div><div class="card-rating">⭐ 4.8</div></div>
+    <div class="card-addr">Niagara-on-the-Lake, ON (20 min from falls)</div>
+    <div class="card-desc">Charming 19th century town with award-winning wineries, boutique shops, fine dining and the Shaw Festival theatre.</div>
+    <div class="card-footer"><div class="card-hours">Free to walk · Wineries from ~$20</div><div class="card-best">Wine lovers · Couples · Culture</div></div>
+  </div></div>
+
+  <div class="card"><div class="card-accent" style="background:var(--rose)"></div><div class="card-body">
+    <div class="card-top"><div class="card-name">Fallsview Casino Resort</div><div class="card-rating">⭐ 4.0</div></div>
+    <div class="card-addr">6380 Fallsview Blvd</div>
+    <div class="card-desc">Massive casino with table games and stunning falls views from the hotel. Concerts, restaurants and entertainment year-round.</div>
+    <div class="card-footer"><div class="card-hours">Open 24hrs</div><div class="card-best">Gambling · Entertainment · Late nights</div></div>
+  </div></div>
+</div>
+
+</main>
+
+<footer>
+  <div style="margin-bottom:6px">Curated by <strong>Nelson Owusu Boadi</strong> · 📞 <a href="tel:4372655652">437-265-5652</a></div>
+  <div>Hours and ratings subject to change — always verify before visiting.</div>
+  <div style="margin-top:4px">Adult venues: 18+ ID required at all times.</div>
+</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
